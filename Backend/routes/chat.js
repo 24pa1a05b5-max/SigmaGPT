@@ -88,7 +88,8 @@ router.post("/chat", async(req, res) => {
             thread.messages.push({role: "user", content: message});
         }
 
-        const assistantReply = await getOpenAIAPIResponse(message);
+        const recentMessages = thread.messages.slice(-20);
+        const assistantReply = await getOpenAIAPIResponse(recentMessages);
 
         thread.messages.push({role: "assistant", content: assistantReply});
         thread.updatedAt = new Date();
@@ -97,7 +98,7 @@ router.post("/chat", async(req, res) => {
         res.json({reply: assistantReply});
     } catch(err) {
         console.log(err);
-        res.status(500).json({error: "something went wrong"});
+        res.status(500).json({error: err.message || "Something went wrong"});
     }
 });
 
