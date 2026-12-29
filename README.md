@@ -3,7 +3,7 @@
 A full-stack MERN AI chat application inspired by ChatGPT, powered by the Groq API (`openai/gpt-oss-120b`) with persistent multi-turn conversation threads stored in MongoDB.
 
 - **Live Demo:** _Add your Vercel URL here after deployment_
-- **Repository:** _Add your GitHub repo URL here_
+- **Repository:** https://github.com/24pa1a05b5-max/SigmaGPT
 
 ## Features
 
